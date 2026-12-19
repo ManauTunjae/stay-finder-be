@@ -24,12 +24,17 @@ auth.post("/register", authValidator, async (c) => {
     throw error;
   } catch (error: any) {
     console.warn("Error in registering", error);
-    return c.json(
-      {
-        message: error?.message,
-      },
-      400,
-    );
+    if (error?.code === "weak_password") {
+      return c.json({ message: "Password is too weak" }, 400);
+    }
+    if (error?.status === 429) {
+      return c.json({ message: "Too many attempts, try again later" }, 429);
+    }
+    // Same answer for existing accounts and other rejections
+    if (error?.status >= 400 && error?.status < 500) {
+      return c.json({ message: "Could not create account" }, 400);
+    }
+    return c.json({ message: "Could not create account" }, 500);
   }
 });
 
@@ -49,12 +54,16 @@ auth.post("/login", authValidator, async (c) => {
     throw error;
   } catch (error: any) {
     console.warn("Error in login", error);
-    return c.json(
-      {
-        message: error?.message,
-      },
-      400,
-    );
+    if (error?.code === "invalid_credentials") {
+      return c.json({ message: "Invalid email or password" }, 401);
+    }
+    if (error?.code === "email_not_confirmed") {
+      return c.json({ message: "Please confirm your email first" }, 403);
+    }
+    if (error?.status === 429) {
+      return c.json({ message: "Too many attempts, try again later" }, 429);
+    }
+    return c.json({ message: "Could not log in" }, 500);
   }
 });
 

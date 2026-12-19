@@ -28,7 +28,9 @@ function createSupabaseForRequest(c: Context) {
             maxAge: options.maxAge,
             httpOnly: true,
             secure: isProduction,
-            sameSite: isProduction ? "none" : "lax",
+            // The frontend calls the API through its own /api proxy, so the cookie
+            // is first-party. Lax keeps it out of cross-site posts (CSRF).
+            sameSite: "lax",
             path: "/",
           });
         });
