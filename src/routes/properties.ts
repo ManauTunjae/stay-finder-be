@@ -16,6 +16,7 @@ properties.get("/", propertyQueryValidator, async (c) => {
     const allProperties = await db.getProperties(supabase, query);
     return c.json(allProperties);
   } catch (error) {
+    console.error(error);
     return c.json(
       {
         data: [],
@@ -43,6 +44,7 @@ properties.get(
       const myProperties = await db.getProperties(supabase, {...query, host_id: user.id});
       return c.json(myProperties);
     } catch (error) {
+      console.error(error);
       return c.json(
         {
           data: [],
@@ -72,6 +74,7 @@ properties.get(
       });
       return c.json(allProperties);
     } catch (error) {
+      console.error(error);
       return c.json(
         {
           data: [],
