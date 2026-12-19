@@ -10,7 +10,6 @@ import {
 import bookingParamValidator from "../validators/bookingParamValidator.js";
 import { requireAuth } from "../middleware/auth.js";
 import { calculateNights, getTodayDate } from "../utils/date.js";
-import { property } from "zod";
 
 const bookings = new Hono({ strict: false });
 
